@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS to React</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+
+    const React = {
+      createElement: function (type, props, children) {
+        let el = document.createElement(type);
+        el.innerText = children;
+        el.style.color = props.color;
+        return el;
+      },
+    };
+
+    let h1 = React.createElement("h1", { color: "red" }, "hello");
+
+
+    document.getElementById("root").append(h1);
+  </script>
+</body>
+</html>
